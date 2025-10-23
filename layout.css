@@ -1,0 +1,78 @@
+/******************************** Mobilsite *******************************/
+/************ Forside **************/
+.grid_1-3 {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 20px;
+}
+
+.grid_1-1 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+/************ 9 Gode **************/
+
+/************ Aktivitet **************/
+.grid_1-2 {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+}
+
+.grid_2-1 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+/************ Kost **************/
+.grid_1-1 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+/************ Hverdag **************/
+.grid_1-2 {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+}
+
+.grid_2-1 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+/************ Footer **************/
+
+/******************************** Desktop *******************************/
+@media (min-width: 800px) {
+  /************ Forside **************/
+  .grid_1-1-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+  }
+  .grid_1-3 {
+    display: block;
+  }
+  .grid_1-1 {
+    display: block;
+  }
+
+  .order {
+    order: -1;
+  }
+
+  /************ 9 Gode **************/
+  /************ Aktivitet **************/
+  /************ Kost **************/
+  .grid_1-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  /************ Hverdag **************/
+  /************ Footer **************/
+}

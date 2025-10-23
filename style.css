@@ -1,0 +1,486 @@
+/******************************* Reset ******************************/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/*************** Menu ***************/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: #ffffff;
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+}
+
+.logo img {
+  width: 40px;
+  height: 45px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+}
+
+.menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu li {
+  margin-right: 40px;
+}
+
+.menu li:last-child {
+  margin-right: 0;
+}
+
+.menu a {
+  display: block;
+  padding: 10px;
+  color: #000000;
+  text-decoration: none;
+  transition: color 0.3s;
+  text-align: end;
+}
+
+.menu a:hover {
+  color: #ff6a00;
+}
+
+.burger {
+  width: 30px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.burger .line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: #333333;
+  margin-bottom: 5px;
+  transition: 0.2s linear;
+}
+.burger {
+  display: none;
+}
+@media screen and (max-width: 800px) {
+  .menu {
+    display: none;
+  }
+  .burger {
+    display: block;
+    background-color: transparent;
+    border: 0;
+  }
+  .burger.active .line:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+    transition: 0.2s linear;
+  }
+
+  .burger.active .line:nth-child(2) {
+    opacity: 0;
+    transition: 0.15s linear;
+  }
+
+  .burger.active .line:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+    transition: 0.2s linear;
+  }
+
+  nav.active .menu {
+    display: block;
+    background-color: #ffffff;
+    position: absolute;
+    top: 94px;
+    left: 0;
+    width: 100%;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+  }
+
+  nav.active .menu li {
+    margin: 10px 20px;
+  }
+
+  nav.active .menu a {
+    font-size: 24px;
+  }
+}
+
+/************** Effekt under menu ***************/
+:root {
+  --nav-height: 64px;
+  --line-height: 4px;
+  --accent: #ff5900;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+/* Border-linjen som animeres med scroll */
+header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: var(--line-height);
+  width: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: translateX(-100%);
+  z-index: 1001;
+
+  /* Scroll-animation */
+  animation-timeline: scroll(root);
+  animation-name: move-line;
+  animation-duration: 1s;
+  animation-fill-mode: both;
+}
+
+/* Definer hvordan linjen bevæger sig */
+@keyframes move-line {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+/******************************* Mobilsite ******************************/
+/*************** Font ********************/
+h1 {
+  font-family: "Roboto", sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  font-style: normal;
+  overflow-wrap: break-word;
+  text-align: center;
+  hyphens: auto;
+}
+
+h2 {
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  font-style: normal;
+  overflow-wrap: break-word;
+  text-align: center;
+  hyphens: auto;
+}
+
+h3 {
+  font-family: "Pontano Sans", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  font-style: normal;
+  overflow-wrap: break-word;
+  text-align: left;
+  hyphens: auto;
+}
+
+p {
+  font-family: "Pontano Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  font-style: normal;
+  overflow-wrap: break-word;
+  text-align: left;
+  hyphens: auto;
+  line-height: 25px;
+}
+
+li {
+  font-family: "Pontano Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: bold;
+  font-style: normal;
+  overflow-wrap: break-word;
+  text-align: left;
+  hyphens: auto;
+}
+
+a {
+  font-family: "Pontano Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  font-style: normal;
+  overflow-wrap: break-word;
+  text-align: left;
+  hyphens: auto;
+}
+/*************** Brug af farver *****************/
+
+/*************** Style af tekst *****************/
+.forside {
+  padding-top: 10px;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.forside_2 {
+  padding-left: 20px;
+  padding-right: 20px;
+  background-color: rgb(240, 240, 240);
+}
+
+.forside_3 {
+  padding-left: 20px;
+  padding-right: 20px;
+  padding-top: 10px;
+  padding-bottom: 40px;
+  text-align: left;
+}
+
+footer {
+  padding: 10px;
+  padding-left: 30px;
+  background-color: #c1d2e6;
+}
+
+h1 {
+  padding-top: 20px;
+}
+
+h2 {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+p {
+  padding-top: 0px;
+  padding-bottom: 10px;
+}
+
+img {
+  padding-bottom: 10px;
+}
+/*************** Button ***************/
+.ni_button {
+  background-color: rgb(250, 175, 121);
+  border: none;
+  color: black;
+  padding: 0px 150px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.hvad_button {
+  background-color: rgb(250, 175, 121);
+  border: none;
+  color: black;
+  padding: 10px 80px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 10%;
+}
+
+/******************************* Desktop ********************************/
+@media (min-width: 800px) {
+  /*************** Font ********************/
+  h1 {
+    font-family: "Roboto", sans-serif;
+    font-size: 3.3rem;
+    font-weight: 1000;
+    font-style: normal;
+    overflow-wrap: break-word;
+    text-align: center;
+    hyphens: auto;
+  }
+
+  h2 {
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    font-style: normal;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  h3 {
+    font-family: "Pontano Sans", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    font-style: normal;
+    overflow-wrap: break-word;
+    text-align: left;
+    hyphens: auto;
+  }
+
+  p {
+    font-family: "Pontano Sans", sans-serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    font-style: normal;
+    overflow-wrap: break-word;
+    text-align: left;
+    hyphens: auto;
+  }
+
+  li {
+    font-family: "Pontano Sans", sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    font-style: normal;
+    overflow-wrap: break-word;
+    text-align: left;
+    hyphens: auto;
+  }
+
+  a {
+    font-family: "Pontano Sans", sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    font-style: normal;
+    overflow-wrap: break-word;
+    text-align: left;
+    hyphens: auto;
+  }
+
+  /*************** Brug af farver *****************/
+  /*************** Style af tekst *****************/
+
+  .forside {
+    padding-top: 20px;
+    padding-left: 70px;
+    padding-right: 70px;
+  }
+
+  .forside_2 {
+    padding-left: 70px;
+    padding-right: 70px;
+    padding-bottom: 40px;
+    padding-top: 40px;
+    background-color: rgb(240, 240, 240);
+  }
+
+  .forside_3 {
+    padding-left: 70px;
+    padding-right: 70px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+    text-align: left;
+  }
+
+  .gode_1 {
+    padding-left: 70px;
+    padding-right: 70px;
+    text-align: left;
+  }
+
+  .aktivitet {
+    padding-left: 70px;
+    padding-right: 70px;
+    padding-top: 40px;
+    text-align: left;
+  }
+  .grid_2-1 {
+    text-align: left;
+    padding-bottom: 40px;
+  }
+  .grid_1-2 {
+    text-align: left;
+    padding-bottom: 40px;
+  }
+
+  .do {
+    padding-left: 70px;
+    padding-right: 70px;
+    padding-top: 40px;
+    padding-bottom: 20px;
+    text-align: left;
+  }
+
+  .dont {
+    padding-left: 70px;
+    padding-right: 70px;
+    padding-top: 40px;
+    padding-bottom: 20px;
+    text-align: left;
+  }
+
+   .hverdag {
+    padding-left: 70px;
+    padding-right: 70px;
+    padding-top: 40px;
+    text-align: left;
+
+  footer {
+    padding: 20px;
+    padding-left: 70px;
+    background-color: #c1d2e6;
+  }
+
+  h1 {
+    padding-top: 20px;
+  }
+
+  h2 {
+    padding-top: 0;
+  }
+
+  h3 {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  p {
+    padding-top: 10px;
+    padding-bottom: 20px;
+  }
+
+  li {
+    padding-top: 20px;
+    padding-bottom: 10px;
+  }
+  ul {
+    padding-left: 15px;
+    padding-bottom: 20px;
+  }
+  /*************** Button ***************/
+  .ni_button {
+    background-color: rgb(250, 175, 121);
+    border: none;
+    color: black;
+    padding: 30px 190px;
+    text-align: center;
+    margin-bottom: 5%;
+    font-size: 1rem;
+  }
+
+  .hvad_button {
+    background-color: rgb(250, 175, 121);
+    border: none;
+    color: black;
+    padding: 10px 190px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 10%;
+  }
+}
